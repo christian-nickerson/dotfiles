@@ -358,80 +358,103 @@ wk.add({
 -- opencode
 wk.add({
   {
-    mode = { "n", "v" },
-    { "<leader>o", group = "OpenCode", icon = "🦾", nowait = true, remap = true },
+    mode = { "n", "x" },
+    { "<leader>o", group = "OpenCode", icon = "🦾", nowait = true, remap = false },
+    {
+      "<leader>oa",
+      function()
+        require("opencode").ask("@this: ")
+      end,
+      desc = "OpenCode: ask about this",
+    },
     {
       "<leader>oA",
       function()
         require("opencode").ask()
       end,
-      desc = "Ask opencode",
+      desc = "OpenCode: ask",
     },
     {
-      "<leader>oa",
+      "<leader>os",
       function()
-        require("opencode").ask("@cursor: ")
+        require("opencode").select()
       end,
-      desc = "Ask opencode about this",
-      mode = "n",
-    },
-    {
-      "<leader>oa",
-      function()
-        require("opencode").ask("@selection: ")
-      end,
-      desc = "Ask opencode about selection",
-      mode = "v",
-    },
-    {
-      "<leader>ot",
-      function()
-        require("opencode").toggle()
-      end,
-      desc = "Toggle embedded opencode",
-    },
-    {
-      "<leader>on",
-      function()
-        require("opencode").command("session_new")
-      end,
-      desc = "New session",
-    },
-    {
-      "<leader>oy",
-      function()
-        require("opencode").command("messages_copy")
-      end,
-      desc = "Copy last message",
-    },
-    {
-      "<S-C-u>",
-      function()
-        require("opencode").command("messages_half_page_up")
-      end,
-      desc = "Scroll messages up",
-    },
-    {
-      "<S-C-d>",
-      function()
-        require("opencode").command("messages_half_page_down")
-      end,
-      desc = "Scroll messages down",
+      desc = "OpenCode: select action",
     },
     {
       "<leader>op",
       function()
-        require("opencode").select_prompt()
+        require("opencode").select({ commands = false })
       end,
-      desc = "Select prompt",
-      mode = { "n", "v" },
+      desc = "OpenCode: select prompt",
     },
     {
       "<leader>oe",
       function()
-        require("opencode").prompt("Explain @cursor and its context")
+        require("opencode").prompt("Explain @this and its context")
       end,
-      desc = "Explain code near cursor",
+      desc = "OpenCode: explain this",
+    },
+    {
+      "<leader>od",
+      function()
+        require("opencode").prompt("Fix @diagnostics")
+      end,
+      desc = "OpenCode: fix diagnostics",
+    },
+    {
+      "<leader>or",
+      function()
+        require("opencode").prompt("Review @this for correctness and readability")
+      end,
+      desc = "OpenCode: review this",
+    },
+    {
+      "go",
+      function()
+        return require("opencode").operator("@this ")
+      end,
+      expr = true,
+      desc = "OpenCode: send range",
+    },
+  },
+  {
+    mode = { "n" },
+    {
+      "<leader>ob",
+      function()
+        require("opencode").ask("@buffer: ")
+      end,
+      desc = "OpenCode: ask about buffer",
+    },
+    {
+      "<leader>oR",
+      function()
+        require("opencode").command("review")
+      end,
+      desc = "OpenCode: review git changes",
+    },
+    {
+      "<leader>ov",
+      function()
+        require("opencode").command("verify")
+      end,
+      desc = "OpenCode: verify lint and tests",
+    },
+    {
+      "<leader>ot",
+      function()
+        require("snacks.terminal").toggle("opencode", vim.g.opencode_terminal_opts)
+      end,
+      desc = "OpenCode: toggle terminal",
+    },
+    {
+      "goo",
+      function()
+        return require("opencode").operator("@this ") .. "_"
+      end,
+      expr = true,
+      desc = "OpenCode: send line",
     },
   },
 })

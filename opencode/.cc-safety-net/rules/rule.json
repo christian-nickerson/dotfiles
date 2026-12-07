@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/assets/cc-safety-net.schema.json",
+  "version": 1,
+  "rules": [
+    "cc-safety-net/rulebooks#main/terraform",
+    "cc-safety-net/rulebooks#main/aws",
+    "cc-safety-net/rulebooks#main/gcloud"
+  ],
+  "overrides": {},
+  "transparent_wrappers": ["snip"]
+}

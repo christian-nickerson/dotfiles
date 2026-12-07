@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JosXa/opencode-snippets/v3.5.2/schema/config.schema.json",
+  "logging": {
+    "debug": false
+  },
+  "experimental": {
+    "injectBlocks": false,
+    "skillRendering": false,
+    "skillLoading": false
+  },
+  "injectRecencyMessages": 5
+}

@@ -3,39 +3,102 @@
   "update": "disable",
 
   // Instructions
-  "instructions": ["~/.config/opencode/instructions/*.md"],
+  "instructions": [
+    "~/.config/opencode/instructions/style.md"
+  ],
 
-  // MCP
+  // Auto-format files after edit/write (enables built-ins like ruff, gofmt, terraform, shfmt, prettier)
+  "formatter": {
+    "stylua": {
+      "command": ["stylua", "--search-parent-directories", "$FILE"],
+      "extensions": [".lua"]
+    }
+  },
+
+  // Context compaction
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 15000
+    },
+    "buffer": "15%"
+  },
+
+  // Filesystem watcher ignores
+  "watcher": {
+    "ignore": [
+      ".git/**",
+      "node_modules/**",
+      ".venv/**",
+      "__pycache__/**",
+      ".pytest_cache/**",
+      ".ruff_cache/**",
+      ".terraform/**",
+      "dist/**",
+      "build/**"
+    ]
+  },
+
+  // Ordered permission guardrails (last matching rule wins; destructive commands & secrets are hard-blocked by cc-safety-net + envsitter-guard)
+  "permissions": [
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "/tmp/opencode/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.config/opencode/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.opencode/*", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "sudo *", "effect": "ask" },
+    { "action": "shell", "resource": "terraform apply *", "effect": "ask" }
+  ],
+
+  // MCP servers (exposed via Code Mode by default for minimal schema overhead)
   "mcp": {
     "servers": {
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
-        "oauth": false,
-        "headers": { "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}" },
+        "headers": {
+          "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
+        },
+        "disabled": false
       },
-      "github": {
-        "type": "remote",
-        "url": "https://api.githubcopilot.com/mcp/",
-        "oauth": false,
-        "headers": { "Authorization": "Bearer {env:GITHUB_MCP_TOKEN}" },
-        "disabled": true,
-      },
-      "gitlab": {
-        "type": "remote",
-        "url": "https://gitlab.com/api/v4/mcp",
-        "disabled": true,
-      },
-    },
+      "terraform": {
+        "type": "local",
+        "command": ["terraform-mcp-server", "stdio"],
+        "disabled": false
+      }
+    }
   },
+
+  // Skills
+  "skills": [
+    "~/.config/opencode/skills"
+  ],
+
+  // Plugins (ordered: security guardrails run before command rewriters)
+  "plugins": [
+    "cc-safety-net@latest",
+    "envsitter-guard@latest",
+    "opencode-snip@latest",
+    {
+      "package": "@plannotator/opencode@latest",
+      "options": {
+        "workflow": "plan-agent",
+        "planningAgents": ["plan"]
+      }
+    },
+    "@tarquinen/opencode-dcp@latest",
+    "opencode-handoff@latest",
+    "opencode-snippets@latest",
+    "opencode-skills-tui@latest"
+  ],
 
   // Providers
   "providers": {
     "amazon-bedrock": {
       "settings": {
         "region": "eu-west-2",
-        "profile": "bedrock",
-      },
-    },
-  },
+        "profile": "bedrock"
+      }
+    }
+  }
 }

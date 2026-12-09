@@ -65,6 +65,22 @@
         "type": "local",
         "command": ["terraform-mcp-server", "stdio"],
         "disabled": false
+      },
+      // No OAuth DCR support, so authenticate with a PAT
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+        },
+        "disabled": true
+      },
+      // OAuth via DCR (PATs are rejected); sign in with /mcps
+      "gitlab": {
+        "type": "remote",
+        "url": "https://gitlab.com/api/v4/mcp",
+        "disabled": true
       }
     }
   },

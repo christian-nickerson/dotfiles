@@ -34,6 +34,7 @@ return {
       "vimdoc",
       "query",
       "diff",
+      "hyprlang",
     })
 
     -- Enable treesitter highlighting and indentation per filetype.
@@ -58,6 +59,7 @@ return {
         "vimdoc",
         "query",
         "diff",
+        "hyprlang",
       },
       callback = function()
         pcall(vim.treesitter.start)
